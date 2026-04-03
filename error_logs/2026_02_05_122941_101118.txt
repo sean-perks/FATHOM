@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\main.py", line 167, in <module>
+    run()
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\main.py", line 104, in run
+    sh = Oh_Sheet()
+         ^^^^^^^^^^
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\Oh_Sheet.py", line 25, in __init__
+    Oh_Sheet.set_df(self)
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\Oh_Sheet.py", line 36, in set_df
+    self.df = Spreadsheet_Tools.load_single_spreadsheet(path, sheets).applymap(SpellCheck.strip_whitespace)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DataFrame.applymap() missing 1 required positional argument: 'func'
