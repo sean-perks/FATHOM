@@ -17,7 +17,7 @@ build/
 .idea/
 
 # shortcut files
-.lnk
+*.lnk
 
 # temp files
-.tmp
+*.tmp
