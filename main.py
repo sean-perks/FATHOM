@@ -4,6 +4,19 @@ import time
 import traceback
 from datetime import datetime
 
+"""
+
+Main script to start the interactive program FATHOM. 
+
+1 Choose a project location, 
+2 spell check latin names,
+3 build a habitat map package based on your location and/or
+4 scrape occurance data from gbif.org
+5 optionally publish to arcgis online
+
+@author: sperks
+"""
+
 
 MENU_CHOICES = ["1", "2", "3"]
 
@@ -80,7 +93,6 @@ def run():
                             *                                 * 
                                                               *                              
                     """)
-    #print("Welcome to Oh Sheet! Optimal Horticultural Species Handling for Efficient Enhanced Taxonomy")
 
 
     load_menu()
@@ -177,3 +189,4 @@ if __name__ == "__main__":
         print(f"Error details have been saved to the error log: {log}")
         print(e)
         time.sleep(30)
+

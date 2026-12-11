@@ -21,3 +21,12 @@ build/
 
 # temp files
 *.tmp
+
+sandbox.py
+GeoPandas_Demo.py
+sandbox.py
+Inventory.py
+NWPL.py
+connect.py
+initial_load.py
+Data/raw_data/

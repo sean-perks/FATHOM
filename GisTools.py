@@ -69,6 +69,7 @@ class GisTools:
 
         return gdf
 
+
     @staticmethod
     def overlay_gdfs(gdf1, gdf2, how='difference'):
         gdf = gpd.overlay(gdf1, gdf2, how=how)
@@ -108,6 +109,7 @@ class GisTools:
 
         return gdf
 
+
     @staticmethod
     def write_shapefile_from_gdf(gdf, file_path=None):
         if file_path is None:
@@ -117,6 +119,7 @@ class GisTools:
                 file_name += ".shp"
             file_path = os.path.join(file_path, file_name)
         gdf.to_file(file_path, driver='ESRI Shapefile')
+
 
     @staticmethod
     def add_gdf_to_map_package(gdf, map_package=None, filename=None):
@@ -161,11 +164,13 @@ class GisTools:
         gdf = gdf.to_crs(epsg=crs)
         return gdf
 
+
     @staticmethod
     def calculate_area(geometry):
         """Converts geometry to area"""
         area = geometry.area
         return area
+
 
     @classmethod
     def area_column_sq_meters_to_x(cls, gdf, target_unit="feet", col_name=None):
@@ -228,6 +233,7 @@ class GisTools:
         else:
             print("Nothing to plot")
 
+
     @staticmethod
     def plot_gdf(gdfs, title="GeoDataFrame Plot", colors=None, figsize=(10, 10), alpha=0.5, basemap=None):
         """
@@ -279,6 +285,7 @@ class GisTools:
         else:
             print("nothing to plot")
 
+
     @staticmethod
     def plot_gdf_dict(gdf_dict, title="GeoDataFrame Plot", figsize=(10, 10), alpha=0.5, legend=None):
         """
@@ -322,6 +329,7 @@ class GisTools:
         else:
             print("nothing to plot")
 
+
     @classmethod
     def sample_points_proportional(cls, gdf, size, buffer=0):
         """
@@ -363,7 +371,7 @@ class GisTools:
         # smooth that multipoint into points
         gdf_points = gdf_points.explode(index_parts=False).reset_index(drop=True)
 
-        gdf_points = cls.change_gdf_crs(gdf_points, nec_plt.crs)
+        gdf_points = cls.change_gdf_crs(gdf_points, gdf.crs)
 
         return gdf_points
 
@@ -378,7 +386,7 @@ class GisTools:
         """
         points = gdf.sample_points(size=size)
         gdf_points = gpd.GeoDataFrame(geometry=points)
-        cls.change_gdf_crs(gdf_points, nec_plt.crs)
+        cls.change_gdf_crs(gdf_points, gdf.crs)
         return gdf_points
 
     @classmethod
@@ -432,6 +440,34 @@ class GisTools:
             #print(f"Raster loaded into ndarray.. CRS: {metadata['crs']}")
 
         return data, metadata
+
+    @staticmethod
+    def extract_raster_value_at_point(raster_path, latitude, longitude, band=1, point_crs='EPSG:4326'):
+        """Return the raster value at a single latitude/longitude point.
+
+        Parameters:
+        - raster_path (str): Path to the raster file.
+        - latitude (float): Latitude in decimal degrees.
+        - longitude (float): Longitude in decimal degrees.
+        - band (int): Raster band to sample (default 1).
+        - point_crs (str): CRS of the input point. Defaults to WGS84.
+
+        Returns:
+        - value: The sampled raster value or None if the point cannot be sampled.
+        """
+        with rasterio.open(raster_path) as src:
+            point = (longitude, latitude)
+            if src.crs is not None and src.crs.to_string() != str(point_crs):
+                x, y = rasterio.warp.transform(point_crs, src.crs, [point[0]], [point[1]])
+                point = (x[0], y[0])
+
+            values = list(src.sample([point], indexes=band))
+            if not values:
+                return None
+            sampled = values[0]
+            if sampled is None or len(sampled) == 0:
+                return None
+            return sampled[0]
 
     @staticmethod
     def mask_raster_by_range(data, min_val, max_val, transform):
@@ -610,106 +646,4 @@ class GisTools:
 
 # testing
 if __name__ == "__main__":
-    raster_path = r"C:\Users\sperks\Documents\ArcGIS\essential_layers\dems\wc2.1_30s_elev\wc2.1_30s_elev.tif"
-
-    shapefile_path = r"C:\Users\sperks\Documents\ArcGIS\essential_layers\eco_sz_unions\sz_er_or_and_wa.shp"
-    output_path = r"C:\Users\sperks\Documents\ArcGIS\essential_layers\dems\wc2.1_30s_elev\wc2.1_30s_elev_or_wa.tif"
-
-    GisTools.clip_raster_to_polygon(raster_path, shapefile_path, output_path)
-    asd
-    import geopandas as gpd
-    import matplotlib.pyplot as plt
-    from shapely.geometry import box
-
-    # Define the coordinates for the bounding box
-    northeast = (45.5435, -116.9162)  # NE (Latitude, Longitude)
-    southwest = (41.991794, -124.848974)  # SW (Latitude, Longitude)
-
-    # Create a bounding box geometry
-    bounding_box = box(southwest[1], southwest[0], northeast[1], northeast[0])
-
-    # Create a GeoDataFrame for the bounding box
-    gdf_box = gpd.GeoDataFrame(geometry=[bounding_box], crs="EPSG:4326")
-
-    GisTools.plot_gdf([gdf_box])
-
-    asd
-    gdf = GisTools.get_df_from_gbif(["Achillea millefolium", "Prunella vulgaris"])
-    gdf.to_file(ask_open_file_or_folder(), driver="ESRI Shapefile")
-    gdf = gdf.to_crs(9674)
-    gdf.to_file(ask_open_file_or_folder(), driver="ESRI Shapefile")
-    print(gdf.crs)
-    GisTools.plot_gdf([gdf])
-    asd
-    for x in range(5):
-        min, max = GisTools.get_elevation_range()
-        gdf = GisTools.raster_to_gdf_poly(R6_ELEVATION, min=min, max=max)
-        if gdf is not None:
-            print(gdf.crs)
-            GisTools.plot_gdf([gdf])
-
-    asd
-    filter_dict = {
-        'SEED_ZONE': ['30 - 35 Deg. F. / < 2', '20 - 25 Deg. F. / 2 - 3'],
-        'US_L3NAME': ['Willamette Valley', 'Cascades']
-    }
-
-    gdf = GisTools.load_shapefile(PSZ_ECO_R6)
-    gdf.crs
-    gdf2 = GisTools.filter_gdf(gdf, **filter_dict)
-
-    GisTools.write_shapefile_from_gdf(gdf, r"C:\Users\sperks\Documents\ArcGIS\shapefiles\SEEM\tttteeesstt.shp")
-
-    gdf2 = GisTools.raster_to_gdf_poly(R6_ELEVATION, 640, max=1219, dissolve=True)
-    gdf2 = gdf.to_crs(epsg=9674)
-
-    # GisTools.write_shapefile_from_gdf(gdf, r"C:\Users\sperks\Documents\ArcGIS\shapefiles\SEEM\test2.shp")
-    GisTools.plot_gdf([gdf, gdf2], title="Region6 Elevation between x and y")
-    asd
-
-    psz_eco_gdf = GisTools.load_shapefile(PSZ_ECO_R6)
-
-    pszeco = psz_eco_gdf[psz_eco_gdf["SEED_ZONE"] == "30 - 35 Deg. F. / < 2"]
-
-    gdf2 = GisTools.overlay_gdfs(gdf, pszeco, how='intersection')
-    GisTools.write_shapefile_from_gdf(pszeco, r"C:\Users\sperks\Documents\ArcGIS\shapefiles\SEEM\psz3035lt2.shp")
-    GisTools.write_shapefile_from_gdf(gdf2, r"C:\Users\sperks\Documents\ArcGIS\shapefiles\SEEM\test3.shp")
-
-    asd
-
-    ## LOAD FILES ##
-    nec_plt = GisTools.load_shapefile(nec_out)
-
-    gdfs = []
-    years = ["Baseline_2025", "2026", "2027", "2028"]
-
-    for c in range(4):
-        like = "n"
-        while like == "n":
-            gdf = GisTools.sample_points_proportional(nec_plt, 30)
-            GisTools.plot_gdf([nec_plt, gdf], title="GeoDataFrame Plot", colors=("green", "black"),
-                              figsize=(10, 10),
-                              alpha=0.5, legend=None)
-            like = input("Like it? (yn): ")
-        year = years[c]
-        gdf["Year"] = [year for y in range(len(gdf))]
-        gdfs.append(gdf)
-
-    combined_gdf = pd.concat(gdfs, axis=0, ignore_index=True)
-    plot_ids = []
-    c = 1
-    for y in combined_gdf["Year"]:
-        if c % 30 == 0:
-            code = f"30_{y}"
-        else:
-            code = f"{c % 30}_{y}"
-        c += 1
-        plot_ids.append(code)
-    combined_gdf["PLot_Id"] = plot_ids
-    print(len(combined_gdf))
-    GisTools.plot_gdf([nec_plt, combined_gdf], title="GeoDataFrame Plot", colors=("green", "black"), figsize=(10, 10),
-                      alpha=0.5, legend=None)
-
-    save = input("Wanna save it? (yn): ")
-    if save == "y":
-        GisTools.write_shapefile_from_gdf(combined_gdf, plots_out)
+    print("Hi")

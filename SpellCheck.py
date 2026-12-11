@@ -1,14 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Created on Thu Aug  3 11:37:31 2023
-This is old code that was not built using definitions and needs to be refactored eventually.
-It works as is and is fairly accurate at spell check. it is VERY slow, so that needs fixing also
 
-fixme KNOWN ISSUE: If the user has a SYNONYM tht is spelt incorrectly, it will correct the spelling of the synonym but
-not change the synonym to the correct name.
-
-@author: sperks
-"""
 from dask import delayed, compute
 import dask.dataframe as dd
 from load_layers import *
@@ -21,8 +12,12 @@ import pandas as pd
 
 
 
+
 class SpellCheck:
+    # mega df is a pickle file that contains EVERY plant from USDA plants database
+    # and their plant code, common names, and synonym.
     mega_df = pd.read_pickle(MEGA_DF)
+    # use dask to speed up processing
     mega_df = dd.from_pandas(mega_df, npartitions=4)
     mega_df = mega_df.fillna("NONE")
 
@@ -35,6 +30,7 @@ class SpellCheck:
 
     @staticmethod
     def strip_whitespace(x):
+        # remove non-breaking spaces from text
         if isinstance(x, str):
             return x.strip()
         return x
@@ -42,11 +38,17 @@ class SpellCheck:
 
     @classmethod
     def symbol_to_latin_lists(cls, symbol_list):
+        print("In Progress")
         symbol_list = list(symbol_list)  # in case a series is passed
         # fixme : finish this
+        return None
+
 
     @classmethod
     def spell_code(cls, code, count=3):
+        """
+        use levenshtein distance to spell check a usda plant code
+        """
         def compute_distances(df):
             df["lev_distance"] = df["Symbol"].apply(
                 lambda x: levenshtein(code, x)
@@ -63,6 +65,7 @@ class SpellCheck:
 
         word_dict = {str(i + 1): row["Symbol"] for i, row in closest_combined.iterrows()}
         return word_dict
+
 
     @classmethod
     def spell(cls, word, count=3):
@@ -160,6 +163,7 @@ class SpellCheck:
         word = word.lower()
         return word[0].upper() + word[1:] if len(word) > 0 else word
 
+
     @classmethod
     def check_synonym_codes(cls, code):
         # Check if the word is a synonym, return the correct name if it's a synonym
@@ -179,6 +183,7 @@ class SpellCheck:
         # Utility function to print the dictionary
         for k, v in dict.items():
             print(f"{k}. {v}")
+
 
     @classmethod
     def spell_check_list(cls, species_list, count=3):

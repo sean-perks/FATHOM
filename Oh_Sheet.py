@@ -24,7 +24,7 @@ class Oh_Sheet:
         if df is None:
             Oh_Sheet.set_df(self)
         else:
-            self.df = df.applymap(SpellCheck.strip_whitespace)
+            self.df = df.apply(SpellCheck.strip_whitespace)
 
             self.latin = latin
             self.symbol = symbol
@@ -33,7 +33,7 @@ class Oh_Sheet:
 
 
     def set_df(self, path=None, sheets=False):
-        self.df = Spreadsheet_Tools.load_single_spreadsheet(path, sheets).applymap(SpellCheck.strip_whitespace)
+        self.df = Spreadsheet_Tools.load_single_spreadsheet(path, sheets).apply(SpellCheck.strip_whitespace)
 
     def latin_name_formatting(self):
         checked = []
@@ -327,9 +327,10 @@ class Oh_Sheet:
 
 
 if __name__ == "__main__":
-    asd
-    states_fold = r"C:\Users\sperks\Documents\ArcGIS\essential_layers\states"
-    dest_fold = f"C:/Users/sperks/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/essential_layers/states"
+    ### Testing only
+    #states_fold = r"C:\Users\sperks\Documents\ArcGIS\essential_layers\states"
+    #dest_fold = f"C:/Users/sperks/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/essential_layers/states"
+    """
     for f in os.listdir(states_fold):
         if f.endswith(".shp"):
             file = os.path.join(states_fold, f)
@@ -338,7 +339,7 @@ if __name__ == "__main__":
             gdf = gdf.boundary
             dest = os.path.join(dest_fold, f)
             gdf.to_file(dest, index=False)
-
+    """
     pass
     #sheets = Oh_Sheet()
     #sheets.set_all_column_properties()

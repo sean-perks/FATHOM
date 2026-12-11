@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\main.py", line 167, in <module>
+    run()
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\main.py", line 142, in run
+    sh.get_gbif_data(PROJECT_MANAGER)
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\Oh_Sheet.py", line 245, in get_gbif_data
+    gdfs = GisTools.get_df_from_gbif(self.get_latin_list(),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sperks\Box\DorenaGRC\Nursery\Nursery\SeedCollection\FATHOM\GisTools.py", line 570, in get_df_from_gbif
+    out = occurrences.search(scientificName=spec, decimalLatitude=f'{sw_lat}, {ne_lat}',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sperks\AppData\Local\ESRI\conda\envs\geoscripting_env\Lib\site-packages\pygbif\occurrences\search.py", line 408, in search
+    out = gbif_GET(url, args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sperks\AppData\Local\ESRI\conda\envs\geoscripting_env\Lib\site-packages\pygbif\gbifutils.py", line 34, in gbif_GET
+    out.raise_for_status()
+  File "C:\Users\sperks\AppData\Local\ESRI\conda\envs\geoscripting_env\Lib\site-packages\requests\models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 503 Server Error: Backend fetch failed for url: https://api.gbif.org/v1/occurrence/search?scientificName=Pseudoroegneria+spicata&hasCoordinate=true&decimalLatitude=44.87813%2C+45.349486&decimalLongitude=-110.809225%2C+-110.441447&limit=300&offset=0

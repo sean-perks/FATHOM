@@ -195,6 +195,7 @@ class Spreadsheet_Tools:
 
         return listy
 
+
     @classmethod
     def create_sheet_manual_entry(cls):
         df = pd.DataFrame()
@@ -202,6 +203,7 @@ class Spreadsheet_Tools:
         df["species"] = listy
 
         return df
+
 
     @staticmethod
     def load_single_spreadsheet(path=None, sheets=False):

@@ -1,11 +1,11 @@
 {
     "Glacier NP": {
-        "project": "Glacier NP",
-        "description": "Glacier NP restoration",
-        "ne_lat": 49.043172,
-        "ne_lon": -111.954342,
-        "sw_lat": 46.982025,
-        "sw_lon": -114.843747,
+        "project": "Yellowstone NP",
+        "description": "Yellowstone NP restoration",
+        "ne_lat": 45.349486,
+        "ne_lon": -110.441447,
+        "sw_lat": 44.878130,
+        "sw_lon": -110.809225,
         "seed_zone": [
             "10 - 15 Deg. F. / < 2",
             "15 - 20 Deg. F. / < 2",
@@ -17,7 +17,7 @@
         ],
         "minimum_elevation": "None",
         "maximum_elevation": "None",
-        "State": "Montana"
+        "State": "Montana and Wyoming"
     },
     "HCRHST Segment G": {
         "project": "HCHRST Segment G Perham Creek",

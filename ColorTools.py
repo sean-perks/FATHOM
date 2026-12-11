@@ -2,8 +2,6 @@ import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import random
 
-
-
 class ColorTools:
     @staticmethod
     def get_all_colors():

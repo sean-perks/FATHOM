@@ -103,6 +103,8 @@ def select_item(
             return value_dict[val]
         print(error)
 
+
+#fixme this seems to have issues/not be used
 def select_dictionary_item(dict, prompt="Select item: ", error="Invalid", add_choice=None):
     c = 1
     key_list = list(dict.keys())
@@ -159,6 +161,7 @@ def input_latitude(prompt="Enter latitude: ",
     lat = input_float(prompt=prompt, error=error, ge=ge, le=le)
     return lat
 
+
 def input_longitude(prompt="Enter longitude: ",
                   error="Invalid. Must be between -180 and 180",
                     ge=-180.0,
@@ -166,6 +169,7 @@ def input_longitude(prompt="Enter longitude: ",
     lon = input_float(prompt=prompt, error=error, ge=ge, le=le)
 
     return lon
+
 
 def input_lat_lon_box():
     box = {}
@@ -186,4 +190,5 @@ def input_lat_lon_box():
 
 
 if __name__ == "__main__":
-    pass
+    choice = select_item_by_number(choices=["this", "or", "that"])
+    print(choice)
