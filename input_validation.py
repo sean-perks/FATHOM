@@ -2,6 +2,7 @@ from tkinter import Tk
 from tkinter import filedialog
 
 
+
 def ask_open_file_or_folder(file=True, file_types=(("All Files", "*.*"),)):
     """If the input is None, then prompt to open a file with Tkinter ask open file
     returns a file path either way

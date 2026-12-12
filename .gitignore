@@ -15,6 +15,7 @@ build/
 # IDE files
 .vscode/
 .idea/
+__pycache__
 
 # shortcut files
 *.lnk
@@ -30,3 +31,4 @@ NWPL.py
 connect.py
 initial_load.py
 Data/raw_data/
+
