@@ -5,7 +5,7 @@ FATHOM is a Python-based GIS application designed to streamline botanical data m
 
 The application integrates botanical reference data, spatial datasets, and external occurrence records to create reusable GIS workflows for ecological research and land management.
 
-### Key Features
+Overview
 
 - Botanical data management: Scientific name validation, spelling correction, species codes, and common-name lookup.
 - GIS processing: Reusable geospatial tools for coordinate reference systems, spatial overlays, area calculations, and vector/raster data operations.
@@ -14,16 +14,17 @@ The application integrates botanical reference data, spatial datasets, and exter
 - ArcGIS Online integration: Packaging and publishing spatial datasets to ArcGIS Online.
 - Data management: Spreadsheet import/export and automated data organization.
 
-### Technologies
+Primary packages
 
 Python, GeoPandas, Rasterio, Shapely, Pandas, NumPy, ArcGIS Python API, PyGBIF, and Tkinter.
 
-### Architecture
+Architecture 
 
 The application is organized into modular Python components, separating GIS operations, botanical data processing, spreadsheet management, input validation, and ArcGIS Online publishing.
 
 `main.py` serves as the primary application entry point.
-### Status
+
+Status
 
 Developed as an applied ecological GIS tool. Some components and workflows are experimental and may require configuration of external spatial datasets and Python dependencies.
 
