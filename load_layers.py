@@ -13,13 +13,13 @@ USER = os.getlogin()
 
 ERROR_LOGS_FOLDER = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/error_logs"
 
-MEGA_DF = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/Database/mega_species_list_pickle.pkl"
+MEGA_DF = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/Data/mega_species_list_pickle.pkl"
 
 AGOL_SPECIES_PATH = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/AGOL/drop_down_csvs/PLANT_LIST_for_AGOL.csv"
 
 AGOL_ARCADE_TXT_PATH = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/AGOL/drop_down_csvs/PLANT_LIST_ARCADE_CODE.txt"
 
-LOCATIONS = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/Database/locations.json"
+LOCATIONS = f"C:/Users/{USER}/Box/DorenaGRC/Nursery/Nursery/SeedCollection/FATHOM/Data/locations.json"
 
 
 ############ other IS
